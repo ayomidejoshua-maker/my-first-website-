@@ -28,10 +28,12 @@
       background: rgba(11, 15, 25, 0.85);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 16px 24px;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .logo {
@@ -48,7 +50,8 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -319,6 +322,16 @@
       font-size: 14px;
     }
 
+    .contact-email {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .contact-email a {
+      color: #38bdf8;
+    }
+
     #form-status {
       margin-top: 14px;
       font-size: 14px;
@@ -376,9 +389,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       padding: 12px 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       font-size: 14px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
     }
 
     .remove-btn {
@@ -387,6 +418,14 @@
       color: #f87171;
       cursor: pointer;
       font-size: 12px;
+      margin-left: 4px;
+    }
+
+    .cart-notice {
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #fbbf24;
+      min-height: 18px;
     }
 
     .cart-footer {
@@ -420,7 +459,7 @@
     <nav>
       <a href="#products">Products</a>
       <a href="#contact">Contact</a>
-      <button class="cart-btn" id="open-cart">Cart (<span id="cart-count">0</span>)</button>
+      <button type="button" class="cart-btn" id="open-cart">Cart (<span id="cart-count">0</span>)</button>
     </nav>
   </header>
 
@@ -439,10 +478,10 @@
     <h2 class="section-title">Featured Gear</h2>
 
     <div class="filters">
-      <button class="filter-btn active" data-category="all">All</button>
-      <button class="filter-btn" data-category="laptops">Laptops</button>
-      <button class="filter-btn" data-category="audio">Audio</button>
-      <button class="filter-btn" data-category="accessories">Accessories</button>
+      <button type="button" class="filter-btn active" data-category="all">All</button>
+      <button type="button" class="filter-btn" data-category="laptops">Laptops</button>
+      <button type="button" class="filter-btn" data-category="audio">Audio</button>
+      <button type="button" class="filter-btn" data-category="accessories">Accessories</button>
     </div>
 
     <div class="product-grid" id="product-grid">
@@ -457,47 +496,50 @@
       <p style="color: #94a3b8; margin-bottom: 20px; font-size: 14px;">
         Need help choosing the right laptop or want to confirm stock and delivery? Send us a message below.
       </p>
+      <!-- Keep your existing Formspree action/method on this form when deploying -->
       <form id="contact-form">
         <div class="form-group">
           <label for="c-name">Your Name</label>
-          <input type="text" id="c-name" placeholder="e.g. Tunde Adebayo" required>
+          <input type="text" id="c-name" name="name" placeholder="e.g. Tunde Adebayo" required>
         </div>
         <div class="form-group">
           <label for="c-email">Email or Phone Number</label>
-          <input type="text" id="c-email" placeholder="e.g. you@example.com or 080..." required>
+          <input type="text" id="c-email" name="contact" placeholder="e.g. you@example.com or 080..." required>
         </div>
         <div class="form-group">
           <label for="c-message">Message / Item You Want</label>
-          <textarea id="c-message" rows="4" placeholder="Tell us what you're looking for..." required></textarea>
+          <textarea id="c-message" name="message" rows="4" placeholder="Tell us what you're looking for..." required></textarea>
         </div>
         <div class="contact-actions">
           <button type="submit" class="btn-primary">Send Message</button>
-          <!-- Replace the phone number below with your own WhatsApp number -->
-          <a href="https://wa.me/2348000000000?text=Hello%20TechVault!%20I%20would%20like%20to%20order%20a%20laptop%20or%20accessory." target="_blank" class="whatsapp-btn">
+          <!-- WhatsApp number 09048936725, in the international format wa.me needs -->
+          <a href="https://wa.me/2349048936725?text=Hello%20TechVault!%20I%20would%20like%20to%20order%20a%20laptop%20or%20accessory." target="_blank" rel="noopener noreferrer" class="whatsapp-btn">
             Chat on WhatsApp
           </a>
         </div>
+        <p class="contact-email">Or email us at <a href="mailto:ayjoshua31@gmail.com">ayjoshua31@gmail.com</a></p>
         <p id="form-status"></p>
       </form>
     </div>
   </section>
 
   <!-- Slide-out Cart -->
-  <div class="cart-overlay" id="cart-overlay">
+  <div class="cart-overlay" id="cart-overlay" role="dialog" aria-modal="true" aria-label="Shopping cart">
     <div class="cart-drawer">
       <div class="cart-header">
         <h3>Your Cart</h3>
-        <button class="close-btn" id="close-cart">&times;</button>
+        <button type="button" class="close-btn" id="close-cart" aria-label="Close cart">&times;</button>
       </div>
       <div class="cart-items" id="cart-items">
         <p style="color: #64748b;">Your cart is empty.</p>
       </div>
       <div class="cart-footer">
+        <p class="cart-notice" id="cart-notice"></p>
         <div class="cart-total">
           <span>Total:</span>
           <span id="cart-total">₦0</span>
         </div>
-        <button class="btn-primary" style="width: 100%;" id="checkout-btn">Checkout via Message</button>
+        <button type="button" class="btn-primary" style="width: 100%;" id="checkout-btn">Checkout via Message</button>
       </div>
     </div>
   </div>
@@ -519,13 +561,15 @@
       { id: 8, name: "Armor Laptop Backpack", category: "accessories", price: 26000, icon: "🎒", desc: "Water-resistant anti-theft bag with USB port" }
     ];
 
-    let cart = [];
+    // Map of productId -> { item, qty }
+    const cart = new Map();
 
     const productGrid = document.getElementById("product-grid");
     const filterBtns = document.querySelectorAll(".filter-btn");
     const cartCount = document.getElementById("cart-count");
     const cartItemsContainer = document.getElementById("cart-items");
     const cartTotal = document.getElementById("cart-total");
+    const cartNotice = document.getElementById("cart-notice");
     const cartOverlay = document.getElementById("cart-overlay");
 
     // 2. Render Products
@@ -547,7 +591,7 @@
           </div>
           <div class="product-footer">
             <span class="price">₦${item.price.toLocaleString()}</span>
-            <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+            <button type="button" class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
           </div>
         `;
         productGrid.appendChild(card);
@@ -566,46 +610,78 @@
     // 4. Cart Functions
     function addToCart(id) {
       const item = products.find(p => p.id === id);
-      cart.push(item);
+      if (!item) return;
+
+      const existing = cart.get(id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.set(id, { item, qty: 1 });
+      }
+      cartNotice.textContent = "";
       updateCart();
     }
 
-    function removeFromCart(index) {
-      cart.splice(index, 1);
+    function changeQty(id, delta) {
+      const entry = cart.get(id);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        cart.delete(id);
+      }
+      updateCart();
+    }
+
+    function removeFromCart(id) {
+      cart.delete(id);
       updateCart();
     }
 
     function updateCart() {
-      cartCount.textContent = cart.length;
+      let totalCount = 0;
+      let totalAmount = 0;
 
-      if (cart.length === 0) {
+      cart.forEach(({ qty }) => {
+        totalCount += qty;
+      });
+      cartCount.textContent = totalCount;
+
+      if (cart.size === 0) {
         cartItemsContainer.innerHTML = `<p style="color: #64748b;">Your cart is empty.</p>`;
         cartTotal.textContent = "₦0";
         return;
       }
 
       cartItemsContainer.innerHTML = "";
-      let total = 0;
+      cart.forEach(({ item, qty }) => {
+        const lineTotal = item.price * qty;
+        totalAmount += lineTotal;
 
-      cart.forEach((item, index) => {
-        total += item.price;
         const row = document.createElement("div");
         row.className = "cart-item";
         row.innerHTML = `
           <div>
             <strong>${item.name}</strong><br>
-            <span style="color:#94a3b8;">₦${item.price.toLocaleString()}</span>
+            <span style="color:#94a3b8;">₦${lineTotal.toLocaleString()}</span>
           </div>
-          <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+          <div class="qty-controls">
+            <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)" aria-label="Decrease quantity">-</button>
+            <span>${qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)" aria-label="Increase quantity">+</button>
+            <button type="button" class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+          </div>
         `;
         cartItemsContainer.appendChild(row);
       });
 
-      cartTotal.textContent = `₦${total.toLocaleString()}`;
+      cartTotal.textContent = `₦${totalAmount.toLocaleString()}`;
     }
 
     // Cart Open / Close
-    document.getElementById("open-cart").addEventListener("click", () => cartOverlay.classList.add("open"));
+    document.getElementById("open-cart").addEventListener("click", () => {
+      cartNotice.textContent = "";
+      cartOverlay.classList.add("open");
+    });
     document.getElementById("close-cart").addEventListener("click", () => cartOverlay.classList.remove("open"));
     cartOverlay.addEventListener("click", (e) => {
       if (e.target === cartOverlay) cartOverlay.classList.remove("open");
@@ -613,15 +689,22 @@
 
     // Pre-fill contact form from cart
     document.getElementById("checkout-btn").addEventListener("click", () => {
-      if (cart.length === 0) return;
-      const summary = cart.map(i => `${i.name} (₦${i.price.toLocaleString()})`).join(", ");
+      if (cart.size === 0) {
+        cartNotice.textContent = "Add at least one item before checking out.";
+        return;
+      }
+      const summary = Array.from(cart.values())
+        .map(({ item, qty }) => `${item.name} x${qty} (₦${(item.price * qty).toLocaleString()})`)
+        .join(", ");
       document.getElementById("c-message").value = `Hi, I'd like to order: ${summary}.`;
+      cartNotice.textContent = "";
       cartOverlay.classList.remove("open");
       document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
     });
 
-    // Contact Form Submission
+    // Contact Form Submission (if you already use a Formspree fetch handler, keep yours here)
     document.getElementById("contact-form").addEventListener("submit", function (e) {
+      if (this.dataset.handledByFormspree === "true") return;
       e.preventDefault();
       const name = document.getElementById("c-name").value.trim();
       document.getElementById("form-status").textContent = `Thanks, ${name}! Your message has been received. We'll reach out shortly.`;
@@ -633,3 +716,4 @@
   </script>
 </body>
 </html>
+
