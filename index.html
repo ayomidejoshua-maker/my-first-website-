@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My First Website</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #333333;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      margin: 0;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    h1 {
+      color: #0056b3;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-top: 24px;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    /* Styles for the new greeting input box */
+    .greeting-box {
+      display: flex;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .greeting-box input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      margin-right: 10px;
+      padding: 10px 18px;
+      background-color: #0056b3;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Removes extra top margin for the button inside the input row */
+    .greeting-box .btn {
+      margin: 0;
+    }
+
+    .btn:hover {
+      background-color: #003d80;
+    }
+
+    /* Dark Mode styles */
+    body.dark-mode {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode .card {
+      background-color: #1e1e1e;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-mode h1 {
+      color: #66b2ff;
+    }
+
+    body.dark-mode .greeting-box input {
+      background-color: #2c2c2c;
+      color: #e0e0e0;
+      border-color: #444444;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="greeting-heading">Hello, I'm Ayomide!</h1>
+    <p>Welcome to my very first webpage. I am learning how to code websites.</p>
+
+    <!-- New input field and button for visitor name -->
+    <div class="greeting-box">
+      <input type="text" id="name-input" placeholder="Enter your name...">
+      <button id="greet-btn" class="btn">Say Hi</button>
+    </div>
+
+    <h2>Things I'm Learning</h2>
+    <ul>
+      <li>HTML for structure</li>
+      <li>CSS for styling</li>
+      <li>JavaScript for interactivity</li>
+    </ul>
+
+    <a href="https://www.freecodecamp.org" target="_blank" class="btn">Check out freeCodeCamp</a>
+    <button id="theme-toggle" class="btn">Dark Mode</button>
+  </div>
+
+  <script>
+    // --- Existing Dark Mode Code ---
+    const toggleButton = document.getElementById("theme-toggle");
+
+    toggleButton.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        toggleButton.textContent = "Light Mode";
+      } else {
+        toggleButton.textContent = "Dark Mode";
+      }
+    });
+
+    // --- New Greeting Prompt Code ---
+    const nameInput = document.getElementById("name-input");
+    const greetBtn = document.getElementById("greet-btn");
+    const greetingHeading = document.getElementById("greeting-heading");
+
+    function updateGreeting() {
+      // Grab what the user typed and remove extra spaces
+      const visitorName = nameInput.value.trim();
+
+      // Check the current hour (0 to 23) to pick a time-based greeting
+      const hour = new Date().getHours();
+      let timeGreeting = "Good evening";
+
+      if (hour < 12) {
+        timeGreeting = "Good morning";
+      } else if (hour < 18) {
+        timeGreeting = "Good afternoon";
+      }
+
+      // If they typed a name, greet them personally; otherwise give a friendly nudge
+      if (visitorName !== "") {
+        greetingHeading.textContent = `${timeGreeting}, ${visitorName}!`;
+        nameInput.value = ""; // Clear the input box
+      } else {
+        greetingHeading.textContent = `${timeGreeting}! Please enter your name.`;
+      }
+    }
+
+    // Run when the "Say Hi" button is clicked
+    greetBtn.addEventListener("click", updateGreeting);
+
+    // Also run when the user presses the "Enter" key inside the input box
+    nameInput.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        updateGreeting();
+      }
+    });
+  </script>
+</body>
+</html>
